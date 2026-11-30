@@ -12,7 +12,11 @@ public class GameManager : MonoBehaviour
     {
         gameOverScreen.SetActive(false);
         winScreen.SetActive(false);
-        HUD.SetActive(true);
+
+        if (FindFirstObjectByType<VideoManager>() == null || FindFirstObjectByType<VideoManager>().cutsceneType != VideoManager.CutsceneType.Intro)
+         {
+            HUD.SetActive(true);
+         }
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
