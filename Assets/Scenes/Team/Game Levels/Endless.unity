@@ -1527,7 +1527,7 @@ PrefabInstance:
     - target: {fileID: 4056395129510890378, guid: 7e6421baab2961541b2069351fa3940f, type: 3}
       propertyPath: scoreText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1616950469}
     - target: {fileID: 4056395129510890378, guid: 7e6421baab2961541b2069351fa3940f, type: 3}
       propertyPath: gameManager
       value: 
@@ -2232,6 +2232,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8616195726647728288, guid: e852af9cbc973854396a3eb4e4c16ff5, type: 3}
+      propertyPath: isCurrentLevelEndless
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2257,6 +2261,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1091740250442183118, guid: e852af9cbc973854396a3eb4e4c16ff5, type: 3}
   m_PrefabInstance: {fileID: 1616950464}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1616950469 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3268244648673199912, guid: e852af9cbc973854396a3eb4e4c16ff5, type: 3}
+  m_PrefabInstance: {fileID: 1616950464}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1618892387
 GameObject:
   m_ObjectHideFlags: 0
