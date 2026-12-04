@@ -21,18 +21,19 @@ public class VideoManager : MonoBehaviour
 
     private Action onVideoFinished;
 
+    private GameManager gameManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (cutsceneType == CutsceneType.Intro)
-        {
-            FindFirstObjectByType<GameManager>().isGameActive = false;
-        }
-
+        gameManager = FindFirstObjectByType<GameManager>();
+        
         videoPlayer.loopPointReached += OnVideoFinished;
 
         if (cutsceneType == CutsceneType.Intro)
         {
+            gameManager.isGameActive = false;
+            gameManager.HUD.SetActive(false);
             videoPlayer.Play();
         }
     }
@@ -63,7 +64,8 @@ public class VideoManager : MonoBehaviour
         videoTimer = 0f;
         videoFinished = false;
 
-        FindFirstObjectByType<GameManager>().isGameActive = false;
+        gameManager.isGameActive = false;
+        gameManager.HUD.SetActive(false);
 
         videoProjector.SetActive(true);
         videoPlayer.Play();
@@ -81,7 +83,8 @@ public class VideoManager : MonoBehaviour
 
         if (cutsceneType == CutsceneType.Intro)
         {
-            FindFirstObjectByType<GameManager>().isGameActive = true;
+            gameManager.isGameActive = true;
+            gameManager.HUD.SetActive(true);
         }
         else if (cutsceneType == CutsceneType.Outro)
         {
