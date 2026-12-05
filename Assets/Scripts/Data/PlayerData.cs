@@ -9,6 +9,7 @@ public class SaveData
     public int endlessHighestScore = 0;
 
     public int highestLevelUnlocked = 1;
+    public int lastPlayedLevel = 1;
 
     public List<string> collectedLoreIDs = new List<string>();
 }

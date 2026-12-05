@@ -59,6 +59,29 @@ public class DataManager : MonoBehaviour
         Endless = 3
     }
 
+    public void SetLastPlayedLevel(LevelIndex level)
+    {
+        if (level == LevelIndex.Endless)
+        {
+            return;
+        }
+
+        saveData.lastPlayedLevel = (int)level + 1;
+        SaveGame();
+    }
+
+    public int GetLastPlayedLevel()
+    {
+        int lastLevel = saveData.lastPlayedLevel;
+
+        if (lastLevel < 1 || lastLevel > 3)
+        {
+            return Mathf.Clamp(saveData.highestLevelUnlocked, 1, 3);
+        }
+
+        return lastLevel;
+    }
+
     public int GetHighestScore(LevelIndex level)
     {
         switch (level)

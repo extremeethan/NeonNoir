@@ -28,6 +28,7 @@ public class MainMenu : MonoBehaviour
     private static bool hasShownStartScreen = false;
     public GameObject startScreen;
     private bool waitingToStart = false;
+    public int lastPlayedLevel = 1;
 
     void Start()
     {
@@ -129,20 +130,32 @@ public class MainMenu : MonoBehaviour
             Debug.LogError("DataManager or SaveData not found");
             return;
         }
-        
-        int level = DataManager.Instance.saveData.highestLevelUnlocked;
+
+        int level;
+
+        if (DataManager.Instance.saveData.highestLevelUnlocked >= 4)
+        {
+           level = DataManager.Instance.GetLastPlayedLevel();
+        }
+
+        else
+        {
+           level = DataManager.Instance.saveData.highestLevelUnlocked;
+        }
 
         switch (level)
         {
-            case 1: PlayLevelOne();
+            case 1:
+                PlayLevelOne();
                 break;
-            case 2: PlayLevelTwo();
-                break;
-            case 3: PlayLevelThree();
-                break;
-            case 4: PlayEndless();
-                break;
-            default: PlayLevelOne();
+            case 2:
+                PlayLevelTwo();
+                    break;
+            case 3:
+                PlayLevelThree();
+                    break;
+            default:
+                PlayLevelOne();
                 break;
         }
     }
@@ -160,6 +173,11 @@ public class MainMenu : MonoBehaviour
             Debug.Log($"{level} is locked");
             UpdateLevelLocks();
             return;
+        }
+
+        if (level != DataManager.LevelIndex.Endless)
+        {
+            DataManager.Instance.SetLastPlayedLevel(level);
         }
 
         SceneManager.LoadScene(sceneName);
