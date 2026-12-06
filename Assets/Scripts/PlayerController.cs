@@ -168,32 +168,43 @@ public class PlayerController : MonoBehaviour
             if (touch.phase == TouchPhase.Began)
             {
                 touchStartPosition = touch.position;
-                touchStartedOnUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touch.fingerId);
+
+                touchStartedOnUI = EventSystem.current != null &&
+                                   EventSystem.current.IsPointerOverGameObject(touch.fingerId);
             }
 
-            if (touch.phase == TouchPhase.Ended)
-            {
-                if (!touchStartedOnUI)
-                {
-                    Vector2 touchEndPosition = touch.position;
-                    Vector2 swipe = touchEndPosition - touchStartPosition;
+            Vector2 swipe = touch.position - touchStartPosition;
 
+            if (!touchStartedOnUI)
+            {
+                // Detect gestures while finger is moving
+                if (touch.phase == TouchPhase.Moved)
+                {
                     // Swipe Down to Dive
-                    if (swipe.y < -swipeThreshold && Mathf.Abs(swipe.y) > Mathf.Abs(swipe.x))
+                    if (swipe.y < -swipeThreshold &&
+                        Mathf.Abs(swipe.y) > Mathf.Abs(swipe.x))
                     {
                         if (!isGrounded)
                         {
                             Dive();
                         }
+
+                        touchStartedOnUI = true;
                     }
 
                     // Horizontal Swipe to Stall
-                    else if (Mathf.Abs(swipe.x) > swipeThreshold && Mathf.Abs(swipe.x) > Mathf.Abs(swipe.y))
+                    else if (Mathf.Abs(swipe.x) > swipeThreshold &&
+                             Mathf.Abs(swipe.x) > Mathf.Abs(swipe.y))
                     {
                         Stall();
+                        touchStartedOnUI = true;
                     }
+                }
 
-                    else if (swipe.magnitude < swipeThreshold)
+                // Jump only if no swipe was detected
+                if (touch.phase == TouchPhase.Ended)
+                {
+                    if (swipe.magnitude < swipeThreshold)
                     {
                         Jump();
                     }
