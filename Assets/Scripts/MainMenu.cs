@@ -30,6 +30,12 @@ public class MainMenu : MonoBehaviour
     private bool waitingToStart = false;
     public int lastPlayedLevel = 1;
 
+    private void Awake()
+    {
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = 60;
+    }
+
     void Start()
     {
         Cursor.visible = true;
