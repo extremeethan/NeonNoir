@@ -8,12 +8,6 @@ public class GameManager : MonoBehaviour
     public GameObject winScreen;
     public GameObject HUD;
 
-    private void Awake()
-    {
-        QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = 60;
-    }
-
     void Start()
     {
         gameOverScreen.SetActive(false);
